@@ -1,18 +1,25 @@
-import { ThemeProvider, Container } from "@mui/material";
+import { ThemeProvider } from "@mui/material";
 import theme from "./theme/theme";
 import MainLayout from "./layouts/MainLayout";
-import LoanSearchFeature from "./features/loan/LoanSearchFeature";
 import Counter from "./components/Counter";
-import "./index.css";
+import { useState } from "react";
+import QuickSearchForm from "./features/search/QuickSearchForm.tsx";
+import ExpandedSearchForm from "./features/search/ExpandedSearchForm";
 
 function App() {
+  const [activeView, setActiveView] = useState<"main" | "search">("main");
+
   return (
     <ThemeProvider theme={theme}>
-      <MainLayout>
-        <Container maxWidth="md">
-          <Counter />
-          <LoanSearchFeature />
-        </Container>
+      <MainLayout onNavigate={setActiveView}>
+        {activeView === "main" && (
+          <>
+            <Counter />
+            <QuickSearchForm />
+          </>
+        )}
+
+        {activeView === "search" && <ExpandedSearchForm />}
       </MainLayout>
     </ThemeProvider>
   );

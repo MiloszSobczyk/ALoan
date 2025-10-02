@@ -1,35 +1,39 @@
 import { AppBar, Box, Button, Container, Toolbar, Typography } from "@mui/material";
-import { useState, type ReactNode } from "react";
+import { useState } from "react";
 import mainLayoutBackground from "../assets/mainLayoutBackground.jpg";
 import LoginForm from "../features/login/LoginForm";
 
 type Props = {
-  children: ReactNode;
+  children: React.ReactNode;
+  onNavigate?: (view: "main" | "search") => void;
 };
 
-export default function MainLayout({ children }: Props) {
+export default function MainLayout({ children, onNavigate }: Props) {
   const [isLoginOpen, setIsLoginOpen] = useState(false);
 
   return (
     <>
       <AppBar
         position="static"
-        sx={{
-          background: "rgba(25, 118, 210, 0.9)",
-          zIndex: 1,
-          boxShadow: "none",
-        }}
+        sx={{ background: "rgba(25, 118, 210, 0.9)", zIndex: 1, boxShadow: "none" }}
       >
         <Toolbar>
-          <Typography variant="h6" sx={{ flexGrow: 1 }}>
+          <Typography
+            variant="h6"
+            sx={{ flexGrow: 1, cursor: "pointer", userSelect: "none" }}
+            onClick={() => onNavigate?.("main")}
+          >
             Loan Hub
           </Typography>
-          <Button color="inherit">Search</Button>
+          <Button color="inherit" onClick={() => onNavigate?.("search")}>
+            Search
+          </Button>
           <Button color="inherit" onClick={() => setIsLoginOpen(true)}>
             Login
           </Button>
         </Toolbar>
       </AppBar>
+
       <Box
         sx={{
           minHeight: "100vh",
@@ -39,30 +43,13 @@ export default function MainLayout({ children }: Props) {
           position: "relative",
         }}
       >
-        {/* Overlay */}
         <Box
-          sx={{
-            position: "absolute",
-            inset: 0,
-            bgcolor: "rgba(255, 255, 255, 0.85)",
-            zIndex: 0,
-          }}
+          sx={{ position: "absolute", inset: 0, bgcolor: "rgba(255, 255, 255, 0.85)", zIndex: 0 }}
         />
 
-        {/* Solid AppBar */}
-
-        {/* Main content directly below AppBar */}
-        <Container
-          maxWidth="md"
-          sx={{
-            mt: 0,
-            position: "relative",
-            zIndex: 1,
-          }}
-        >
-          {children}
-        </Container>
+        <Container sx={{ mt: 0, position: "relative", zIndex: 1 }}>{children}</Container>
       </Box>
+
       <LoginForm open={isLoginOpen} onClose={() => setIsLoginOpen(false)} />
     </>
   );
