@@ -3,6 +3,7 @@ import theme from "./theme/theme";
 import MainLayout from "./layouts/MainLayout";
 import LoanSearchFeature from "./features/loan/LoanSearchFeature";
 import Counter from "./components/Counter";
+import "./index.css";
 
 function App() {
   return (
