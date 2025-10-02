@@ -1,12 +1,15 @@
 import { AppBar, Box, Button, Container, Toolbar, Typography } from "@mui/material";
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import mainLayoutBackground from "../assets/mainLayoutBackground.jpg";
+import LoginForm from "../features/login/LoginForm";
 
 type Props = {
   children: ReactNode;
 };
 
 export default function MainLayout({ children }: Props) {
+  const [isLoginOpen, setIsLoginOpen] = useState(false);
+
   return (
     <>
       <AppBar
@@ -22,7 +25,9 @@ export default function MainLayout({ children }: Props) {
             Loan Hub
           </Typography>
           <Button color="inherit">Search</Button>
-          <Button color="inherit">Login</Button>
+          <Button color="inherit" onClick={() => setIsLoginOpen(true)}>
+            Login
+          </Button>
         </Toolbar>
       </AppBar>
       <Box
@@ -58,6 +63,7 @@ export default function MainLayout({ children }: Props) {
           {children}
         </Container>
       </Box>
+      <LoginForm open={isLoginOpen} onClose={() => setIsLoginOpen(false)} />
     </>
   );
 }
