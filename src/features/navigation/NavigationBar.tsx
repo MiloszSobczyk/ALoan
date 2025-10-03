@@ -1,6 +1,24 @@
 import { AppBar, Button, Toolbar, Typography } from "@mui/material";
+import { useUser, useUserUpdate } from "../../context/UserContext";
+import UserMenu from "./UserMenu";
 
 export default function NavigationBar({ openLogin }: { openLogin: () => void }) {
+  const user = useUser();
+  const userUpdate = useUserUpdate();
+  function userDropdown() {
+    switch (user.role) {
+      case "None":
+        return (
+          <Button color="inherit" onClick={openLogin}>
+            Login
+          </Button>
+        );
+      case "Admin":
+      case "Bob":
+        return <UserMenu user={user} onLogout={() => userUpdate("None")} />;
+    }
+  }
+
   return (
     <AppBar
       position="static"
@@ -15,9 +33,7 @@ export default function NavigationBar({ openLogin }: { openLogin: () => void }) 
           Loan Hub
         </Typography>
         <Button color="inherit">Search</Button>
-        <Button color="inherit" onClick={openLogin}>
-          Login
-        </Button>
+        {userDropdown()}
       </Toolbar>
     </AppBar>
   );

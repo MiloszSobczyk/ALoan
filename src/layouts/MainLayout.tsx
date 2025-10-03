@@ -1,8 +1,8 @@
 import { useState, type ReactNode } from "react";
 import mainLayoutBackground from "../assets/mainLayoutBackground.jpg";
 import LoginForm from "../features/login/LoginForm";
-import NavigationBar from "../components/NavigationBar";
-import { Box, Container } from "@mui/material";
+import NavigationBar from "../features/navigation/NavigationBar";
+import { Box } from "@mui/material";
 import { useUserUpdate } from "../context/UserContext";
 
 interface Props {
