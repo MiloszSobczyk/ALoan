@@ -7,9 +7,10 @@ interface UserMenuProps {
   user: User;
   onLogout: () => void;
   children?: ReactElement<typeof MenuItem> | ReactElement<typeof MenuItem>[];
+  avatar: ReactElement<typeof Avatar>;
 }
 
-export default function UserMenu({ user, onLogout, children }: UserMenuProps) {
+export default function UserMenu({ user, onLogout, avatar, children }: UserMenuProps) {
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
   const open = Boolean(anchorEl);
 
@@ -23,12 +24,7 @@ export default function UserMenu({ user, onLogout, children }: UserMenuProps) {
 
   return (
     <Box>
-      <Button
-        color="inherit"
-        onClick={handleClick}
-        sx={{ ml: 2 }}
-        startIcon={<Avatar>{user.role[0]}</Avatar>}
-      >
+      <Button color="inherit" onClick={handleClick} sx={{ ml: 2 }} startIcon={avatar}>
         {user.username}
       </Button>
 

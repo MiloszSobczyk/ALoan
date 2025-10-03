@@ -1,6 +1,7 @@
-import { AppBar, Button, Toolbar, Typography } from "@mui/material";
+import { AppBar, Avatar, Button, Toolbar, Typography } from "@mui/material";
 import { useUser, useUserUpdate } from "../../context/UserContext";
 import UserMenu from "./UserMenu";
+import BobAvatar from "../../assets/bobAvatar.jpg";
 
 export default function NavigationBar({ openLogin }: { openLogin: () => void }) {
   const user = useUser();
@@ -14,8 +15,17 @@ export default function NavigationBar({ openLogin }: { openLogin: () => void }) 
           </Button>
         );
       case "Admin":
+        return (
+          <UserMenu user={user} onLogout={() => userUpdate("None")} avatar={<Avatar>A</Avatar>} />
+        );
       case "Bob":
-        return <UserMenu user={user} onLogout={() => userUpdate("None")} />;
+        return (
+          <UserMenu
+            user={user}
+            onLogout={() => userUpdate("None")}
+            avatar={<Avatar src={BobAvatar}></Avatar>}
+          />
+        );
     }
   }
 
