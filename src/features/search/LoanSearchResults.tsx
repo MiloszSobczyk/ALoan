@@ -6,7 +6,7 @@ type Props = {
   offers: LoanOffer[];
 };
 
-export default function LoanResults({ offers }: Props) {
+export default function LoanSearchResults({ offers }: Props) {
   return (
     <Box mt={4}>
       <Typography variant="h5" gutterBottom>

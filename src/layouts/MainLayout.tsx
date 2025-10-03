@@ -4,17 +4,36 @@ import LoginForm from "../features/login/LoginForm";
 import NavigationBar from "../features/navigation/NavigationBar";
 import { Box } from "@mui/material";
 import { useUserUpdate } from "../context/UserContext";
+import Counter from "../components/Counter";
+import QuickSearchForm from "../features/search/QuickSearchForm";
+import ExpandedSearchForm from "../features/search/ExpandedSearchForm";
 
-interface Props {
-  children: ReactNode;
-}
+export type View = "main" | "expandedSearch";
 
-export default function MainLayout({ children }: Props) {
+export default function MainLayout() {
   const [isLoginOpen, setIsLoginOpen] = useState(false);
+  const [currentView, setCurrentView] = useState<View>("main");
   const changeUserByRole = useUserUpdate();
+
+  const renderView = () => {
+    switch (currentView) {
+      case "main":
+        return (
+          <>
+            <Counter />
+            <QuickSearchForm />
+          </>
+        );
+      case "expandedSearch":
+        return <ExpandedSearchForm />;
+      default:
+        return <></>;
+    }
+  };
+
   return (
     <>
-      <NavigationBar openLogin={() => setIsLoginOpen(true)} />
+      <NavigationBar openLogin={() => setIsLoginOpen(true)} setCurrentView={setCurrentView} />
       <Box
         sx={{
           minHeight: "100vh",
@@ -24,7 +43,7 @@ export default function MainLayout({ children }: Props) {
           position: "relative",
         }}
       >
-        {children}
+        {renderView()}
       </Box>
       <LoginForm
         open={isLoginOpen}
