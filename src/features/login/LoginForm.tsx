@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Modal, Box, TextField, Button, Typography, Stack } from "@mui/material";
+import type { UserRole } from "../../context/UserContext";
 
 const style = {
   position: "absolute",
@@ -15,32 +16,44 @@ const style = {
 
 interface LoginFormProps {
   open: boolean;
-  onClose: () => void;
+  onClose: (username: UserRole) => void;
 }
 
 export default function LoginForm({ open, onClose }: LoginFormProps) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [error, setError] = useState(false);
+
+  const onCloseLocal = (value: UserRole) => {
+    setEmail("");
+    setPassword("");
+    setError(false);
+    onClose(value);
+  };
 
   const handleLogin = () => {
-    console.log("Login:", { email, password });
-    // do login logic here
-    onClose();
+    if ((email !== "Admin" && email !== "Bob") || password === "") {
+      setError(true);
+      return;
+    }
+    onCloseLocal(email);
   };
 
   return (
-    <Modal open={open} onClose={onClose}>
+    <Modal open={open} onClose={onCloseLocal}>
       <Box sx={style}>
         <Typography variant="h6" mb={2}>
           Login
         </Typography>
         <Stack spacing={2}>
           <TextField
-            label="Email"
-            type="email"
+            label="Username"
+            type="username"
             fullWidth
             value={email}
             onChange={(e) => setEmail(e.target.value)}
+            error={error}
+            helperText={error ? "Invalid user" : ""}
           />
           <TextField
             label="Password"

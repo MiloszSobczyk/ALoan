@@ -4,16 +4,20 @@ import MainLayout from "./layouts/MainLayout";
 import LoanSearchFeature from "./features/loan/LoanSearchFeature";
 import Counter from "./components/Counter";
 import "./index.css";
-
+import CssBaseline from "@mui/material/CssBaseline";
+import UserProvider from "./context/UserContext";
 function App() {
   return (
     <ThemeProvider theme={theme}>
-      <MainLayout>
-        <Container maxWidth="md">
-          <Counter />
-          <LoanSearchFeature />
-        </Container>
-      </MainLayout>
+      <CssBaseline />
+      <UserProvider>
+        <MainLayout>
+          <Container maxWidth="md">
+            <Counter />
+            <LoanSearchFeature />
+          </Container>
+        </MainLayout>
+      </UserProvider>
     </ThemeProvider>
   );
 }
