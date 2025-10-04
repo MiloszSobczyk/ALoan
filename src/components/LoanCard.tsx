@@ -13,7 +13,7 @@ export default function LoanCard({ loan }: Props) {
         <Typography variant="body2">Amount: ${loan.loanAmount}</Typography>
         <Typography variant="body2">Duration: {loan.duration} months</Typography>
         <Typography variant="body2">Interest Rate: {loan.interestRate}%</Typography>
-        <Typography variant="body2">Monthly Payment: ${loan.monthlyPayment}</Typography>
+        <Typography variant="body2">Payment: ${loan.payment}</Typography>
       </CardContent>
     </Card>
   );

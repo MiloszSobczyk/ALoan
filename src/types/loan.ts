@@ -3,6 +3,6 @@ export type LoanOffer = {
   bankName: string;
   interestRate: number;
   loanAmount: number;
-  monthlyPayment: number;
+  payment: number;
   duration: number;
 };
