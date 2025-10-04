@@ -7,13 +7,29 @@ type Props = {
 
 export default function LoanCard({ loan }: Props) {
   return (
-    <Card sx={{ mb: 2 }}>
-      <CardContent>
-        <Typography variant="h6">{loan.bankName}</Typography>
-        <Typography variant="body2">Amount: ${loan.loanAmount}</Typography>
+    <Card
+      sx={{
+        mb: 2,
+        maxWidth: 500,
+        mx: "auto",
+        boxShadow: 3,
+        borderRadius: 2,
+        "&:hover": {
+          boxShadow: 6,
+          transform: "scale(1.05)",
+          transition: "0.3s",
+          cursor: "pointer",
+        },
+      }}
+    >
+      <CardContent sx={{ textAlign: "center" }}>
+        <Typography variant="h6" gutterBottom>
+          {loan.bankName}
+        </Typography>
+        <Typography variant="body2">Amount: ${loan.loanAmount.toLocaleString()}</Typography>
         <Typography variant="body2">Duration: {loan.duration} months</Typography>
         <Typography variant="body2">Interest Rate: {loan.interestRate}%</Typography>
-        <Typography variant="body2">Payment: ${loan.payment}</Typography>
+        <Typography variant="body2">Payment: ${loan.payment.toLocaleString()}</Typography>
       </CardContent>
     </Card>
   );
