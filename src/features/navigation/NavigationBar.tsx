@@ -2,7 +2,7 @@ import { AppBar, Avatar, Button, Toolbar, Typography } from "@mui/material";
 import { useUser, useUserUpdate } from "../../context/UserContext";
 import UserMenu from "./UserMenu";
 import BobAvatar from "../../assets/bobAvatar.jpg";
-import { Link, NavLink } from "react-router";
+import { Link } from "react-router";
 
 interface Props {
   openLogin: () => void;
@@ -11,6 +11,7 @@ interface Props {
 export default function NavigationBar({ openLogin }: Props) {
   const user = useUser();
   const userUpdate = useUserUpdate();
+
   function userDropdown() {
     switch (user.role) {
       case "None":
@@ -44,7 +45,17 @@ export default function NavigationBar({ openLogin }: Props) {
       }}
     >
       <Toolbar>
-        <Typography variant="h6" sx={{ flexGrow: 1, cursor: "pointer" }} component={NavLink} to="/">
+        <Typography
+          variant="h6"
+          component={Link}
+          to="/"
+          sx={{
+            flexGrow: 1,
+            textDecoration: "none",
+            color: "inherit",
+            cursor: "pointer",
+          }}
+        >
           Loan Hub
         </Typography>
         <Button color="inherit" component={Link} to="/search">

@@ -24,6 +24,7 @@ export default function MainLayout() {
         <NavigationBar openLogin={() => setIsLoginOpen(true)} />
         <Outlet />
       </Box>
+
       <LoginForm
         open={isLoginOpen}
         onClose={(userRole) => {

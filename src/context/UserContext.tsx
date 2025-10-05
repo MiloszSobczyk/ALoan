@@ -4,6 +4,7 @@ export type UserRole = "None" | "Admin" | "Bob";
 
 export interface User {
   username?: string;
+  email?: string;
   role: UserRole;
 }
 
@@ -35,10 +36,10 @@ export default function UserProvider({ children }: Props) {
         setUser({ role: role });
         return;
       case "Admin":
-        setUser({ username: "Admin", role: role });
+        setUser({ username: "Admin", email: "admin@example.com", role: role });
         return;
       case "Bob":
-        setUser({ username: "Bob", role: role });
+        setUser({ username: "Bob", email: "bob@example.com", role: role });
         return;
     }
   }
