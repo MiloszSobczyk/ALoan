@@ -1,4 +1,4 @@
-import { Box, Button, TextField, Typography } from "@mui/material";
+import { Box, Button, TextField, Typography, Snackbar, Alert, Fade } from "@mui/material";
 import { useState, useContext } from "react";
 import type { LoanOffer } from "../../types/loan";
 import { LoanOfferContext } from "../../context/LoanOfferContext";
@@ -8,7 +8,8 @@ export default function QuickSearchForm() {
   const [amount, setAmount] = useState<number>(10000);
   const [duration, setDuration] = useState<number>(12);
   const [filteredOffers, setFilteredOffers] = useState<LoanOffer[]>([]);
-  const [offersFound, setOffersFound] = useState<boolean>(true);
+  const [showNotification, setShowNotification] = useState<boolean>(false);
+  const [showResults, setShowResults] = useState<boolean>(false);
 
   const loanOfferContext = useContext(LoanOfferContext);
 
@@ -20,6 +21,7 @@ export default function QuickSearchForm() {
 
   const handleSearch = () => {
     console.log("Searching for offers with amount:", amount, "and duration:", duration);
+
     let results = loanOffers.filter((offer) => {
       const withinAmount = offer.loanAmount >= amount * 0.8 && offer.loanAmount <= amount * 1.2;
       const withinDuration = offer.duration >= duration * 0.8 && offer.duration <= duration * 1.2;
@@ -27,13 +29,18 @@ export default function QuickSearchForm() {
     });
 
     if (results.length === 0) {
-      setOffersFound(false);
+      setShowNotification(true);
       results = loanOffers;
-    } else {
-      setOffersFound(true);
     }
 
     setFilteredOffers(results);
+    setShowResults(false); // reset to trigger fade
+    setTimeout(() => setShowResults(true), 50); // trigger fade in
+  };
+
+  const handleCloseNotification = (_event?: React.SyntheticEvent | Event, reason?: string) => {
+    if (reason === "clickaway") return;
+    setShowNotification(false);
   };
 
   return (
@@ -77,13 +84,20 @@ export default function QuickSearchForm() {
         </Button>
       </Box>
 
-      {!offersFound && (
-        <Typography variant="body2" color="error" mt={3}>
-          No suitable offers found. Perhaps look into other ones.
-        </Typography>
-      )}
+      <Fade in={showResults}>
+        <Box>{filteredOffers.length > 0 && <LoanSearchResults offers={filteredOffers} />}</Box>
+      </Fade>
 
-      {filteredOffers.length > 0 && <LoanSearchResults offers={filteredOffers} />}
+      <Snackbar
+        open={showNotification}
+        autoHideDuration={4000}
+        onClose={handleCloseNotification}
+        anchorOrigin={{ vertical: "top", horizontal: "center" }}
+      >
+        <Alert onClose={handleCloseNotification} severity="warning" sx={{ width: "100%" }}>
+          No suitable offers found. Perhaps look into other ones.
+        </Alert>
+      </Snackbar>
     </Box>
   );
 }

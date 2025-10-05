@@ -1,4 +1,14 @@
-import { Box, Button, MenuItem, Select, TextField, Typography } from "@mui/material";
+import {
+  Box,
+  Button,
+  MenuItem,
+  Select,
+  TextField,
+  Typography,
+  Snackbar,
+  Alert,
+  Fade,
+} from "@mui/material";
 import { useState, useContext } from "react";
 import type { LoanOffer } from "../../types/loan";
 import { LoanOfferContext } from "../../context/LoanOfferContext";
@@ -12,7 +22,8 @@ export default function ExpandedSearchForm() {
   const [income, setIncome] = useState<number>(0);
   const [paymentPeriod, setPaymentPeriod] = useState<PaymentPeriod>("Monthly");
   const [filteredOffers, setFilteredOffers] = useState<LoanOffer[]>([]);
-  const [offersFound, setOffersFound] = useState<boolean>(true);
+  const [showNotification, setShowNotification] = useState<boolean>(false);
+  const [showResults, setShowResults] = useState<boolean>(false);
 
   const loanOfferContext = useContext(LoanOfferContext);
 
@@ -28,19 +39,24 @@ export default function ExpandedSearchForm() {
     let results = loanOffers.filter((offer) => {
       const withinAmount = offer.loanAmount >= amount * 0.8 && offer.loanAmount <= amount * 1.2;
       const withinDuration = offer.duration >= duration * 0.8 && offer.duration <= duration * 1.2;
-      const affordable = income === 0 || offer.payment <= income * 0.4; // basic affordability check
+      const affordable = income === 0 || offer.payment <= income * 0.4;
 
       return withinAmount && withinDuration && affordable;
     });
 
     if (results.length === 0) {
-      setOffersFound(false);
-      results = loanOffers; // fallback to show all offers
-    } else {
-      setOffersFound(true);
+      setShowNotification(true);
+      results = loanOffers;
     }
 
     setFilteredOffers(results);
+    setShowResults(false);
+    setTimeout(() => setShowResults(true), 50);
+  };
+
+  const handleCloseNotification = (_event?: React.SyntheticEvent | Event, reason?: string) => {
+    if (reason === "clickaway") return;
+    setShowNotification(false);
   };
 
   return (
@@ -102,13 +118,20 @@ export default function ExpandedSearchForm() {
         </Button>
       </Box>
 
-      {!offersFound && (
-        <Typography variant="body2" color="error" mt={3}>
-          No suitable offers found. Perhaps look into other ones.
-        </Typography>
-      )}
+      <Fade in={showResults}>
+        <Box>{filteredOffers.length > 0 && <LoanSearchResults offers={filteredOffers} />}</Box>
+      </Fade>
 
-      {filteredOffers.length > 0 && <LoanSearchResults offers={filteredOffers} />}
+      <Snackbar
+        open={showNotification}
+        autoHideDuration={4000}
+        onClose={handleCloseNotification}
+        anchorOrigin={{ vertical: "top", horizontal: "center" }}
+      >
+        <Alert onClose={handleCloseNotification} severity="warning" sx={{ width: "100%" }}>
+          No suitable offers found. Perhaps look into other ones.
+        </Alert>
+      </Snackbar>
     </Box>
   );
 }
