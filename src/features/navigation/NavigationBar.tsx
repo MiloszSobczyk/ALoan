@@ -2,14 +2,13 @@ import { AppBar, Avatar, Button, Toolbar, Typography } from "@mui/material";
 import { useUser, useUserUpdate } from "../../context/UserContext";
 import UserMenu from "./UserMenu";
 import BobAvatar from "../../assets/bobAvatar.jpg";
-import type { View } from "../../layouts/MainLayout";
+import { Link, NavLink } from "react-router";
 
 interface Props {
   openLogin: () => void;
-  setCurrentView: React.Dispatch<React.SetStateAction<View>>;
 }
 
-export default function NavigationBar({ openLogin, setCurrentView }: Props) {
+export default function NavigationBar({ openLogin }: Props) {
   const user = useUser();
   const userUpdate = useUserUpdate();
   function userDropdown() {
@@ -45,14 +44,10 @@ export default function NavigationBar({ openLogin, setCurrentView }: Props) {
       }}
     >
       <Toolbar>
-        <Typography
-          variant="h6"
-          sx={{ flexGrow: 1, cursor: "pointer" }}
-          onClick={() => setCurrentView("main")}
-        >
+        <Typography variant="h6" sx={{ flexGrow: 1, cursor: "pointer" }} component={NavLink} to="/">
           Loan Hub
         </Typography>
-        <Button color="inherit" onClick={() => setCurrentView("expandedSearch")}>
+        <Button color="inherit" component={Link} to="/search">
           Search
         </Button>
         {userDropdown()}
