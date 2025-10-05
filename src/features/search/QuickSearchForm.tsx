@@ -34,8 +34,8 @@ export default function QuickSearchForm() {
     }
 
     setFilteredOffers(results);
-    setShowResults(false); // reset to trigger fade
-    setTimeout(() => setShowResults(true), 50); // trigger fade in
+    setShowResults(false);
+    setTimeout(() => setShowResults(true), 50);
   };
 
   const handleCloseNotification = (_event?: React.SyntheticEvent | Event, reason?: string) => {

@@ -1,11 +1,25 @@
+import { useContext } from "react";
 import { Card, CardContent, Typography } from "@mui/material";
 import type { LoanOffer } from "../types/loan";
+import { LoanOfferContext } from "../context/LoanOfferContext";
 
 type Props = {
   loan: LoanOffer;
 };
 
 export default function LoanCard({ loan }: Props) {
+  const loanContext = useContext(LoanOfferContext);
+
+  if (!loanContext) {
+    throw new Error("LoanCard must be used within a LoanOfferProvider");
+  }
+
+  const { selectLoan } = loanContext;
+
+  const handleSelectLoan = (): void => {
+    selectLoan(loan.id);
+  };
+
   return (
     <Card
       sx={{
@@ -14,13 +28,14 @@ export default function LoanCard({ loan }: Props) {
         mx: "auto",
         boxShadow: 3,
         borderRadius: 2,
+        transition: "0.3s",
         "&:hover": {
           boxShadow: 6,
           transform: "scale(1.05)",
-          transition: "0.3s",
           cursor: "pointer",
         },
       }}
+      onClick={handleSelectLoan}
     >
       <CardContent sx={{ textAlign: "center" }}>
         <Typography variant="h6" gutterBottom>

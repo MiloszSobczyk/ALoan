@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from "react";
+import { useState } from "react";
 import mainLayoutBackground from "../assets/mainLayoutBackground.jpg";
 import LoginForm from "../features/login/LoginForm";
 import NavigationBar from "../features/navigation/NavigationBar";
@@ -8,7 +8,7 @@ import Counter from "../components/Counter";
 import QuickSearchForm from "../features/search/QuickSearchForm";
 import ExpandedSearchForm from "../features/search/ExpandedSearchForm";
 
-export type View = "main" | "expandedSearch";
+export type View = "main" | "expandedSearch" | "fillDetails";
 
 export default function MainLayout() {
   const [isLoginOpen, setIsLoginOpen] = useState(false);
@@ -26,6 +26,8 @@ export default function MainLayout() {
         );
       case "expandedSearch":
         return <ExpandedSearchForm />;
+      case "fillDetails":
+        return <></>;
       default:
         return <></>;
     }
@@ -33,7 +35,6 @@ export default function MainLayout() {
 
   return (
     <>
-      <NavigationBar openLogin={() => setIsLoginOpen(true)} setCurrentView={setCurrentView} />
       <Box
         sx={{
           minHeight: "100vh",
@@ -43,6 +44,7 @@ export default function MainLayout() {
           position: "relative",
         }}
       >
+        <NavigationBar openLogin={() => setIsLoginOpen(true)} setCurrentView={setCurrentView} />
         {renderView()}
       </Box>
       <LoginForm
