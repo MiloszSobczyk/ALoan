@@ -1,4 +1,4 @@
-import React, { createContext, useState, useEffect, type ReactNode } from "react";
+import React, { createContext, useState, useEffect, type ReactNode, useContext } from "react";
 import type { LoanOffer } from "../types/loan";
 import { generateLoanOffers } from "../utils/mockLoans";
 
@@ -8,6 +8,10 @@ interface LoanOfferContextType {
 }
 
 export const LoanOfferContext = createContext<LoanOfferContextType | undefined>(undefined);
+
+export function useLoans() {
+  return useContext(LoanOfferContext);
+}
 
 interface LoanOfferProviderProps {
   children: ReactNode;

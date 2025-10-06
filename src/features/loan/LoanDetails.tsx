@@ -1,34 +1,17 @@
-import { useContext, useState, useEffect } from "react";
+import { useRef, useState } from "react";
 import { useParams } from "react-router";
 import { Box, Typography, TextField, Button, Snackbar, Alert } from "@mui/material";
-import { LoanOfferContext } from "../../context/LoanOfferContext";
+import { useLoans } from "../../context/LoanOfferContext";
 import { useUser } from "../../context/UserContext";
 
 export default function LoanDetails() {
-  const { loanId } = useParams<{ loanId: string }>();
-  const loanContext = useContext(LoanOfferContext);
-  const user = useUser();
-
-  if (!loanContext) {
-    throw new Error("LoanDetails must be used within a LoanOfferProvider");
-  }
-
-  const { loanOffers } = loanContext;
-  const [loan, setLoan] = useState(loanOffers.find((l) => l.id === loanId) || null);
-  const [email, setEmail] = useState(user.email || "");
   const [submitted, setSubmitted] = useState(false);
-  const [notificationOpen, setNotificationOpen] = useState(false);
+  const [showNotification, setShowNotification] = useState(false);
+  const emailRef = useRef<HTMLInputElement>(null);
 
-  useEffect(() => {
-    const found = loanOffers.find((l) => l.id === loanId);
-    setLoan(found || null);
-  }, [loanId, loanOffers]);
-
-  useEffect(() => {
-    if (user.email && email === "") {
-      setEmail(user.email);
-    }
-  }, [user.email, email]);
+  const { loanId } = useParams<{ loanId: string }>();
+  const user = useUser();
+  const loan = useLoans()?.loanOffers.find((l) => l.id === loanId);
 
   if (!loan) {
     return (
@@ -40,7 +23,7 @@ export default function LoanDetails() {
 
   const handleSubmit = () => {
     setSubmitted(true);
-    setNotificationOpen(true);
+    setShowNotification(true);
   };
 
   return (
@@ -70,14 +53,21 @@ export default function LoanDetails() {
           <Typography variant="h6" gutterBottom>
             Enter your email
           </Typography>
+
           <TextField
             label="Email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
+            defaultValue={user.email || ""}
+            inputRef={emailRef}
             fullWidth
             sx={{ mb: 2 }}
             disabled={submitted}
+            slotProps={{
+              inputLabel: {
+                shrink: !!user.email,
+              },
+            }}
           />
+
           <Button
             variant="contained"
             fullWidth
@@ -87,6 +77,7 @@ export default function LoanDetails() {
           >
             {submitted ? "Submitted" : "Submit"}
           </Button>
+
           {!user.email && !submitted && (
             <Box sx={{ textAlign: "center" }}>
               <Typography variant="body2">Or login to autofill</Typography>
@@ -96,9 +87,9 @@ export default function LoanDetails() {
       </Box>
 
       <Snackbar
-        open={notificationOpen}
+        open={showNotification}
         autoHideDuration={3000}
-        onClose={() => setNotificationOpen(false)}
+        onClose={() => setShowNotification(false)}
         anchorOrigin={{ vertical: "top", horizontal: "center" }}
       >
         <Alert severity="success" sx={{ width: "100%" }}>
