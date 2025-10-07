@@ -27,7 +27,7 @@ export default function NavigationBar({ openLogin }: Props) {
           <UserMenu
             user={user}
             onLogout={() => userUpdate("None")}
-            avatar={<Avatar>{adminAvatar}</Avatar>}
+            avatar={<Avatar src={adminAvatar} alt="Admin" />}
           >
             <MenuItem component={Link} to="/admin">
               <ListItemIcon>
