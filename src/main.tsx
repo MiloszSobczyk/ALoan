@@ -8,6 +8,7 @@ import LoanDetailsPage from "./pages/LoanDetailsPage";
 import ProfilePage from "./pages/ProfilePage";
 import AdminPage from "./pages/AdminPage";
 import ApprovalPage from "./pages/ApprovalPage";
+import ErrorPage from "./pages/ErrorPage";
 
 ReactDOM.createRoot(document.getElementById("root") as HTMLElement).render(
   <React.StrictMode>
@@ -20,6 +21,7 @@ ReactDOM.createRoot(document.getElementById("root") as HTMLElement).render(
           <Route path="profile" element={<ProfilePage />} />
           <Route path="admin" element={<AdminPage />} />
           <Route path="approval" element={<ApprovalPage />} />
+          <Route path="*" element={<ErrorPage />}></Route>
         </Route>
       </Routes>
     </BrowserRouter>
