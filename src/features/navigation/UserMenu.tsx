@@ -1,7 +1,8 @@
-import { Logout } from "@mui/icons-material";
+import { AccountCircle, Logout } from "@mui/icons-material";
 import { MenuItem, Box, Button, Avatar, Menu, ListItemIcon } from "@mui/material";
 import { type ReactElement, useState } from "react";
 import type { User } from "../../context/UserContext";
+import { Link } from "react-router";
 
 interface UserMenuProps {
   user: User;
@@ -37,6 +38,12 @@ export default function UserMenu({ user, onLogout, avatar, children }: UserMenuP
         transformOrigin={{ horizontal: "right", vertical: "top" }}
         anchorOrigin={{ horizontal: "right", vertical: "bottom" }}
       >
+        <MenuItem component={Link} to="/profile">
+          <ListItemIcon>
+            <AccountCircle fontSize="small" />
+          </ListItemIcon>
+          Profile
+        </MenuItem>
         {children}
         <MenuItem onClick={onLogout}>
           <ListItemIcon>

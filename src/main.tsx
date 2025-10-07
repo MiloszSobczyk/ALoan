@@ -5,6 +5,9 @@ import { BrowserRouter, Route, Routes } from "react-router";
 import HomePage from "./pages/HomePage";
 import SearchPage from "./pages/SearchPage";
 import LoanDetailsPage from "./pages/LoanDetailsPage";
+import ProfilePage from "./pages/ProfilePage";
+import AdminPage from "./pages/AdminPage";
+import ApprovalPage from "./pages/ApprovalPage";
 
 ReactDOM.createRoot(document.getElementById("root") as HTMLElement).render(
   <React.StrictMode>
@@ -14,6 +17,9 @@ ReactDOM.createRoot(document.getElementById("root") as HTMLElement).render(
           <Route index element={<HomePage />} />
           <Route path="search" element={<SearchPage />} />
           <Route path="loan/:loanId" element={<LoanDetailsPage />} />
+          <Route path="profile" element={<ProfilePage />} />
+          <Route path="admin" element={<AdminPage />} />
+          <Route path="approval" element={<ApprovalPage />} />
         </Route>
       </Routes>
     </BrowserRouter>

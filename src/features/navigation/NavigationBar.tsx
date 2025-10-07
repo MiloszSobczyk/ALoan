@@ -1,8 +1,9 @@
-import { AppBar, Avatar, Button, Toolbar, Typography } from "@mui/material";
+import { AppBar, Avatar, Button, ListItemIcon, MenuItem, Toolbar, Typography } from "@mui/material";
 import { useUser, useUserUpdate } from "../../context/UserContext";
 import UserMenu from "./UserMenu";
 import BobAvatar from "../../assets/bobAvatar.jpg";
 import { Link } from "react-router";
+import { AdminPanelSettings, Approval } from "@mui/icons-material";
 
 interface Props {
   openLogin: () => void;
@@ -22,7 +23,20 @@ export default function NavigationBar({ openLogin }: Props) {
         );
       case "Admin":
         return (
-          <UserMenu user={user} onLogout={() => userUpdate("None")} avatar={<Avatar>A</Avatar>} />
+          <UserMenu user={user} onLogout={() => userUpdate("None")} avatar={<Avatar>A</Avatar>}>
+            <MenuItem component={Link} to="/admin">
+              <ListItemIcon>
+                <AdminPanelSettings fontSize="small" />
+              </ListItemIcon>
+              Admin Panel
+            </MenuItem>
+            <MenuItem component={Link} to="/approval">
+              <ListItemIcon>
+                <Approval fontSize="small" />
+              </ListItemIcon>
+              Approve offers
+            </MenuItem>
+          </UserMenu>
         );
       case "Bob":
         return (
