@@ -1,15 +1,16 @@
 import { Box, Typography, Pagination } from "@mui/material";
 import { useState } from "react";
-import LoanCard from "../../components/LoanCard";
+import LoanCard, { type EditableFields } from "../../components/LoanCard";
 import type { LoanOffer } from "../../types/loan";
 
 type Props = {
   offers: LoanOffer[];
+  formExtraFields?: EditableFields;
 };
 
 const ITEMS_PER_PAGE = 10;
 
-export default function LoanSearchResults({ offers }: Props) {
+export default function LoanSearchResults({ offers, formExtraFields: localExtraFields }: Props) {
   const [page, setPage] = useState<number>(1);
 
   const handleChange = (_event: React.ChangeEvent<unknown>, value: number) => {
@@ -29,7 +30,7 @@ export default function LoanSearchResults({ offers }: Props) {
       </Typography>
 
       {paginatedOffers.map((loan) => (
-        <LoanCard key={loan.id} loan={loan} />
+        <LoanCard key={loan.id} loan={loan} extraFields={localExtraFields} />
       ))}
 
       {totalPages > 1 && (

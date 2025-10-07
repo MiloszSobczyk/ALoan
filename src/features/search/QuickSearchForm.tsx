@@ -1,8 +1,9 @@
 import { Box, Button, TextField, Typography, Snackbar, Alert, Fade } from "@mui/material";
-import { useState, useContext } from "react";
+import { useState } from "react";
 import type { LoanOffer } from "../../types/loan";
-import { LoanOfferContext } from "../../context/LoanOfferContext";
+import { useLoans } from "../../context/LoanOfferContext";
 import LoanSearchResults from "./LoanSearchResults";
+import type { EditableFields } from "../../components/LoanCard";
 
 export default function QuickSearchForm() {
   const [amount, setAmount] = useState<number>(10000);
@@ -11,13 +12,13 @@ export default function QuickSearchForm() {
   const [showNotification, setShowNotification] = useState<boolean>(false);
   const [showResults, setShowResults] = useState<boolean>(false);
 
-  const loanOfferContext = useContext(LoanOfferContext);
+  const loanOffers = useLoans()?.loanOffers || [];
 
-  if (!loanOfferContext) {
-    throw new Error("QuickSearchForm must be used within a LoanOfferProvider");
-  }
-
-  const { loanOffers } = loanOfferContext;
+  const detailsExtraFields: EditableFields = {
+    Dependents: 2,
+    "Credit Score": 500,
+    Purpose: "",
+  };
 
   const handleSearch = () => {
     console.log("Searching for offers with amount:", amount, "and duration:", duration);
@@ -85,7 +86,11 @@ export default function QuickSearchForm() {
       </Box>
 
       <Fade in={showResults}>
-        <Box>{filteredOffers.length > 0 && <LoanSearchResults offers={filteredOffers} />}</Box>
+        <Box>
+          {filteredOffers.length > 0 && (
+            <LoanSearchResults offers={filteredOffers} formExtraFields={detailsExtraFields} />
+          )}
+        </Box>
       </Fade>
 
       <Snackbar

@@ -9,37 +9,35 @@ import {
   Alert,
   Fade,
 } from "@mui/material";
-import { useState, useContext } from "react";
-import type { LoanOffer } from "../../types/loan";
-import { LoanOfferContext } from "../../context/LoanOfferContext";
+import { useState } from "react";
+import type { LoanOffer, PaymentPeriod } from "../../types/loan";
+import { useLoans } from "../../context/LoanOfferContext";
 import LoanSearchResults from "./LoanSearchResults";
-
-export type PaymentPeriod = "Monthly" | "Half-Yearly" | "Yearly";
+import type { EditableFields } from "../../components/LoanCard";
 
 export default function ExpandedSearchForm() {
   const [amount, setAmount] = useState<number>(10000);
   const [duration, setDuration] = useState<number>(12);
-  const [income, setIncome] = useState<number>(0);
+  const [dependents, setDependents] = useState<number>(1);
   const [paymentPeriod, setPaymentPeriod] = useState<PaymentPeriod>("Monthly");
   const [filteredOffers, setFilteredOffers] = useState<LoanOffer[]>([]);
   const [showNotification, setShowNotification] = useState<boolean>(false);
   const [showResults, setShowResults] = useState<boolean>(false);
 
-  const loanOfferContext = useContext(LoanOfferContext);
+  const loanOffers = useLoans()?.loanOffers || [];
 
-  if (!loanOfferContext) {
-    throw new Error("ExpandedSearchForm must be used within a LoanOfferProvider");
-  }
-
-  const { loanOffers } = loanOfferContext;
+  const detailsExtraFields: EditableFields = {
+    "Credit Score": 500,
+    Purpose: "",
+  };
 
   const handleSearch = () => {
-    console.log("Searching offers with:", { amount, duration, income, paymentPeriod });
+    console.log("Searching offers with:", { amount, duration, income: dependents, paymentPeriod });
 
     let results = loanOffers.filter((offer) => {
       const withinAmount = offer.loanAmount >= amount * 0.8 && offer.loanAmount <= amount * 1.2;
       const withinDuration = offer.duration >= duration * 0.8 && offer.duration <= duration * 1.2;
-      const affordable = income === 0 || offer.payment <= income * 0.4;
+      const affordable = dependents === 0 || offer.payment <= dependents * 0.4;
 
       return withinAmount && withinDuration && affordable;
     });
@@ -96,10 +94,10 @@ export default function ExpandedSearchForm() {
         />
 
         <TextField
-          label="Income"
+          label="Dependents"
           type="number"
-          value={income}
-          onChange={(e) => setIncome(Number(e.target.value))}
+          value={dependents}
+          onChange={(e) => setDependents(Number(e.target.value))}
           required
         />
 
@@ -119,7 +117,11 @@ export default function ExpandedSearchForm() {
       </Box>
 
       <Fade in={showResults}>
-        <Box>{filteredOffers.length > 0 && <LoanSearchResults offers={filteredOffers} />}</Box>
+        <Box>
+          {filteredOffers.length > 0 && (
+            <LoanSearchResults offers={filteredOffers} formExtraFields={detailsExtraFields} />
+          )}
+        </Box>
       </Fade>
 
       <Snackbar

@@ -1,3 +1,5 @@
+export type PaymentPeriod = "Monthly" | "Half-Yearly" | "Yearly";
+
 export type LoanOffer = {
   id: string;
   bankName: string;
@@ -5,4 +7,7 @@ export type LoanOffer = {
   loanAmount: number;
   payment: number;
   duration: number;
+  dependents: number;
+  paymentPeriod: PaymentPeriod;
+  income: number;
 };
