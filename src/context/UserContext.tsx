@@ -1,8 +1,10 @@
 import { createContext, useContext, useState, type ReactNode } from "react";
-
+import bobAvatar from "../assets/bobAvatar.png";
+import adminAvatar from "../assets/adminAvatar.png";
 export type UserRole = "None" | "Admin" | "Bob";
 
 export interface User {
+  avatar?: string;
   username?: string;
   email?: string;
   role: UserRole;
@@ -36,10 +38,10 @@ export default function UserProvider({ children }: Props) {
         setUser({ role: role });
         return;
       case "Admin":
-        setUser({ username: "Admin", email: "admin@example.com", role: role });
+        setUser({ username: "Admin", email: "admin@example.com", role: role, avatar: adminAvatar });
         return;
       case "Bob":
-        setUser({ username: "Bob", email: "bob@example.com", role: role });
+        setUser({ username: "Bob", email: "bob@example.com", role: role, avatar: bobAvatar });
         return;
     }
   }
