@@ -6,7 +6,7 @@ export default function ProfilePage() {
   const user = useUser();
   const [email, setEmail] = useState(user.email);
   const [username, setUsername] = useState(user.username);
-  const [avatar, setAvatar] = useState<File | null>(null);
+  const [_, setAvatar] = useState<File | null>(null);
   const [avatarPreview, setAvatarPreview] = useState(user.avatar || "");
 
   const fileInputRef = useRef<HTMLInputElement>(null);

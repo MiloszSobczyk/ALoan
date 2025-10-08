@@ -17,9 +17,11 @@ export type EditableFields = Record<string, string | number>;
 type Props = {
   loan: LoanOffer;
   extraFields?: EditableFields;
+  checkbox?: boolean;
+  onAccept?: () => void;
 };
 
-export default function LoanCard({ loan, extraFields = {} }: Props) {
+export default function LoanCard({ loan, extraFields = {}, checkbox = false, onAccept }: Props) {
   const [expanded, setExpanded] = useState(false);
   const [fields, setFields] = useState<EditableFields>(extraFields);
   const theme = useTheme();
@@ -95,7 +97,7 @@ export default function LoanCard({ loan, extraFields = {} }: Props) {
         {!hasExtras && (
           <Button
             component={Link}
-            to={`/loan/${loan.id}`}
+            to={checkbox ? "" : `/loan/${loan.id}`}
             variant="contained"
             color="primary"
             sx={{
@@ -106,8 +108,9 @@ export default function LoanCard({ loan, extraFields = {} }: Props) {
               py: 1,
               fontWeight: 500,
             }}
+            onClick={onAccept}
           >
-            View Loan Page
+            {checkbox ? "Accept" : "View Loan Page"}
           </Button>
         )}
       </CardContent>
